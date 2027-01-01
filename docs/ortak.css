@@ -78,3 +78,14 @@ nav li:hover .alt,.ana[aria-expanded=true]+.alt{display:block}
 .son .k>a{flex:none}.son .k p{font:700 11px/1.4 KvmMetin,sans-serif;text-transform:none;color:var(--gri);margin-top:7px;max-width:330px}
 .son .b{display:flex;gap:10px;flex-wrap:wrap}.son .btn{background:var(--lac);color:#fff;text-transform:none}.son .btn:hover{background:var(--kir)}
 #uyari{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--koyu);color:#fff;padding:14px 22px;border-radius:12px;visibility:hidden;transition:transform .3s,visibility .3s;z-index:30;width:max-content;max-width:calc(100vw - 32px)}#uyari.v{visibility:visible;transform:translate(-50%,0)}
+/* oyuncu kutusu (oyuncu.js): Takımlar ve İstatistikler */
+#oykutu{width:min(980px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:28px;color:var(--ink);overflow:hidden}
+#oykutu::backdrop{background:#001f66cc}#oykutu .ic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);max-height:calc(100dvh - 24px);overflow:auto}
+#oykutu .sol{background:var(--acik);position:relative;min-height:420px;overflow:hidden}#oykutu .sol>.no{position:absolute;left:24px;top:22px;font:900 118px/.85 KvmBaslik,sans-serif;color:var(--kir);z-index:1}#oykutu .sol>:is(img,svg){position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:86%;width:auto;max-width:none}
+#oykutu .sag2{padding:clamp(20px,3vw,40px)}#oykutu h2{font-size:clamp(38px,4.6vw,58px);padding-inline-end:52px}#oykutu .mv{font-size:18px;color:var(--gri);margin-top:10px}#oykutu .mv b{color:var(--kir);font-weight:900}
+.sy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin:22px 0;border-block:2px solid var(--lac);padding:16px 0}.sy li{font-size:15px;line-height:1.2;color:var(--gri)}.sy b{display:block;font:900 32px/1 KvmBaslik,sans-serif;color:var(--lac);margin-bottom:4px;white-space:nowrap}
+#oykutu table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}#oykutu :is(th,td){padding:7px 4px;text-align:center;border-bottom:1px solid var(--cizgi)}#oykutu th{color:var(--gri);font-size:15px}#oykutu :is(th,td):first-child{text-align:start}
+.kt2{position:absolute;right:16px;top:16px;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--lac);color:#fff;display:grid;place-items:center}.kt2:hover{background:var(--kir)}
+.dip{color:var(--gri);font-size:14px;line-height:1.4;margin-top:14px}
+.gec{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.gec button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--lac);color:var(--lac);font-weight:900}.gec button:hover{background:var(--lac);color:#fff}
+@media(max-width:760px){#oykutu{border-radius:20px}#oykutu .ic{grid-template-columns:minmax(0,1fr)}#oykutu .sol{min-height:270px}#oykutu .sol>.no{font-size:92px}#oykutu .sol>:is(img,svg){height:94%}.sy b{font-size:26px}}

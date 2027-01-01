@@ -90,7 +90,7 @@
 #kadro{gap:16px;scroll-padding-inline:var(--g);padding-inline:max(var(--g),calc((100vw - 1440px)/2 + var(--g)))}
 .da{display:flex;align-items:center;gap:22px}.da img{height:clamp(110px,11vw,150px);flex:none}
 .oy{width:min(290px,70vw);height:430px;border-radius:20px;background:var(--acik);position:relative;overflow:hidden;transition:background .25s}
-.oy:hover{background:#dfe6f5}
+.oy:hover{background:#dfe6f5}.oy:focus-visible{outline-offset:-4px}.ok .drk svg{fill:currentColor;stroke:none;width:16px;height:16px}
 .oy .no{position:absolute;left:16px;top:14px;font:900 82px/.85 KvmBaslik,sans-serif;color:var(--kir)}
 .oy>svg{position:absolute;inset:56px 0 auto;width:100%;height:374px}
 .oy>img{position:absolute;left:0;bottom:60px;width:100%;aspect-ratio:4/5;object-fit:contain;object-position:bottom}
@@ -169,7 +169,7 @@ html('mac', C.maclar, m => {
 { const m = $('mac'), i = C.maclar.findIndex(x => x.durum === 'siradaki'); const k = innerWidth > 800 ? 2 : 0, ac = () => m.scrollTo({ left: m.children[Math.max(0, i - k)].offsetLeft - m.children[0].offsetLeft, behavior: 'instant' }); if (i > 0) { ac(); document.fonts.ready.then(() => requestAnimationFrame(ac)); } }
 
 /* --- Mağaza, kadro, başarılar --- */
-html('kadro', C.oyuncular, o => `<article class="oy"><span class="no">${e(o.no)}</span>${o.foto ? `<img src="${e(o.foto)}" alt="${e(o.ad)} ${e(o.soyad)}" loading="lazy">` : oyuncu(o.no, o.ikon === 'kadin')}<div>${o.gorev ? `<b>${e(o.gorev)}</b>` : ''}<h3>${e(o.ad)} ${e(o.soyad)}</h3><p><span>${e(o.mevki)}</span><span>${e(o.boy)}</span></p></div></article>`);
+html('kadro', C.oyuncular, o => `<a class="oy" href="mac-merkezi.html#istatistikler-${e(o.no)}" aria-label="${e(o.ad)} ${e(o.soyad)}, ${e(o.mevki)}: istatistiklerini aç"><span class="no">${e(o.no)}</span>${o.foto ? `<img src="${e(o.foto)}" alt="${e(o.ad)} ${e(o.soyad)}" loading="lazy">` : oyuncu(o.no, o.ikon === 'kadin')}<div>${o.gorev ? `<b>${e(o.gorev)}</b>` : ''}<h3>${e(o.ad)} ${e(o.soyad)}</h3><p><span>${e(o.mevki)}</span><span>${e(o.boy)}</span></p></div></a>`);
 $('bfoto').src = C.basarilar.foto;
 const enCok = Math.max(...C.basarilar.liste.map(b => b.yillar.length));
 html('kupa', C.basarilar.liste, b => `<li><b><svg viewBox="0 0 40 44" aria-hidden="true">${dereceIkon(b.derece)}</svg>${b.yillar.length}</b><span>${e(b.ad)}</span><span>${e(b.yillar.join(', '))}</span><i style="width:${b.yillar.length / enCok * 100}%"></i></li>`);
@@ -181,6 +181,24 @@ document.querySelectorAll('[data-ok]').forEach(k => {
   k.children[0].onclick = () => adim(-1); k.children[1].onclick = () => adim(1);
   s.addEventListener('keydown', ev => { const y = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (y) { ev.preventDefault(); adim(y); } });
 });
+
+/* --- Oyuncu kutuları kendiliğinden kayar: üzerindeyken, dokununca ve ekranda değilken bekler, sonda başa döner --- */
+{
+const s = $('kadro'), ok = document.querySelector('[data-ok=kadro]'), d = document.createElement('button');
+let calis = !hareketsiz, ustte = false, gorunur = false, bekle = 0;
+const ciz = () => { d.innerHTML = `<svg viewBox="0 0 16 16"><path d="${calis ? 'M3 2h3.500v12H3zM9.500 2H13v12H9.500z' : 'M4 2l10 6-10 6z'}"/></svg>`; d.setAttribute('aria-label', calis ? 'Oyuncuların kaymasını durdur' : 'Oyuncuları kaydır'); };
+d.className = 'drk'; d.onclick = () => { calis = !calis; bekle = 0; ciz(); }; ciz(); ok.append(d);
+const dokundu = () => bekle = Date.now() + 8000;
+s.addEventListener('pointerenter', ev => ustte = ev.pointerType === 'mouse'); s.addEventListener('pointerleave', () => ustte = false);
+['pointerdown', 'touchmove', 'wheel', 'keydown'].forEach(t => s.addEventListener(t, dokundu, { passive: true }));
+[ok.children[0], ok.children[1]].forEach(b => b.addEventListener('click', dokundu));
+new IntersectionObserver(([x]) => gorunur = x.isIntersecting, { threshold: .4 }).observe(s);
+setInterval(() => {
+  if (!calis || ustte || !gorunur || document.hidden || Date.now() < bekle || s.contains(document.activeElement)) return;
+  const son = s.scrollLeft + s.clientWidth >= s.scrollWidth - 4;
+  s.scrollTo({ left: son ? 0 : s.scrollLeft + s.firstElementChild.offsetWidth + 16, behavior: hareketsiz ? 'auto' : 'smooth' });
+}, 3000);
+}
 }
 </script>
 </body>

@@ -2,14 +2,14 @@
 import re,base64,glob,json
 R=lambda f:open('docs/'+f).read()
 al=lambda s,a:re.search(rf'<!--{a}-->(.*?)<!--/{a}-->',s,re.S).group(1)
-SAYFA={'404.html':('bl',['404']),'taraftar.html':('tr',['taraftar-kulubu','tribun-rehberi','kvm-quiz','tribun-galerisi','mac-takvimi','wallpaper']),'mac-merkezi.html':('mm',['fikstur','puan-durumu','istatistikler']),'takimlar.html':('tk',['a-takim','kvm-doga-ata']),'kulup.html':('kl',['yonetim-kurulu','degerler','kurumsal-kimlik']),'tarihce.html':('th',['kilometre-taslari','basarilarimiz','gecmis-sezonlar','forma-tarihimiz']),'haberler.html':('hb',['haberler','haberler-','haber-'])}
+SAYFA={'404.html':('bl',['404']),'taraftar.html':('tr',['taraftar-kulubu','tribun-rehberi','kvm-quiz','tribun-galerisi','mac-takvimi','wallpaper']),'mac-merkezi.html':('mm',['fikstur','puan-durumu','istatistikler','istatistikler-']),'takimlar.html':('tk',['a-takim','kvm-doga-ata']),'kulup.html':('kl',['yonetim-kurulu','degerler','kurumsal-kimlik']),'tarihce.html':('th',['kilometre-taslari','basarilarimiz','gecmis-sezonlar','forma-tarihimiz']),'haberler.html':('hb',['haberler','haberler-','haber-'])}
 s=R('index.html')
 s=re.sub(r'<!--paylasim-->.*?<!--/paylasim-->\n','',s,flags=re.S) # paylaşım etiketleri yalnız yayında gerekli
 s=s.replace('<link rel="stylesheet" href="ortak.css">','<style>\n'+R('ortak.css')+'.altsayfa .spo h2{display:none}.altsayfa #tedarikci{margin-top:18px}\n</style>')
 for f in ('icerik.js','haberler.js','ortak.js','haber.js','ust.js','alt.js'):
     a=f'<script src="{f}"></script>';assert s.count(a)==1;s=s.replace(a,'<script>\n'+R(f)+'</script>')
 s=s.replace('const adres = h => `haber/${h.id}.html`;','const adres = h => `#haber-${h.id}`;')
-g=b=''
+g='';b='<script>\n'+R('oyuncu.js')+'</script>'
 for f,(i,_) in SAYFA.items():
     m=R(f);m=m.replace('href="index.html"','href="#ana"') if f=='404.html' else m;g+=al(m,'sayfa').replace(f'<main id="{i}"',f'<main id="{i}" hidden');b+=al(m,'betik')
 s=s.replace('<footer id="alt"',g+'<footer id="alt"',1)
