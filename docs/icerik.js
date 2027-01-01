@@ -5,7 +5,7 @@ const ICERIK = {
   magaza: 'https://qurella.com/kvm',
   instagram: 'https://instagram.com/kuvayimilliyevt',
   yayin: 'https://www.youtube.com/@avrasyaligi',
-  eposta: 'info@kuvayimilliyevt.org',
+  eposta: '', /* boşken sitede görünmez. Adres açılınca: 'info@kuvayimilliyevt.org' */
 
   menu: [
     { ad: 'Kulüp', alt: [{ ad: 'Yönetim Kurulu', link: 'kulup.html#yonetim-kurulu' }, { ad: 'Kuvâ-yi Milliye değerleri', link: 'kulup.html#degerler' }, { ad: 'Kurumsal kimlik', link: 'kulup.html#kurumsal-kimlik' }] },
