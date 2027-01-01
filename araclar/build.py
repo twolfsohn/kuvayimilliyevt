@@ -5,6 +5,7 @@ al=lambda s,a:re.search(rf'<!--{a}-->(.*?)<!--/{a}-->',s,re.S).group(1)
 SAYFA={'404.html':('bl',['404']),'taraftar.html':('tr',['taraftar-kulubu','tribun-rehberi','kvm-quiz','tribun-galerisi','mac-takvimi','wallpaper']),'mac-merkezi.html':('mm',['fikstur','karsilastirma','puan-durumu','istatistikler','istatistikler-']),'takimlar.html':('tk',['a-takim','kvm-doga-ata']),'kulup.html':('kl',['yonetim-kurulu','degerler','kurumsal-kimlik']),'tarihce.html':('th',['kilometre-taslari','basarilarimiz','gecmis-sezonlar','forma-tarihimiz']),'haberler.html':('hb',['haberler','haberler-','haber-'])}
 s=R('index.html')
 s=re.sub(r'<!--paylasim-->.*?<!--/paylasim-->\n','',s,flags=re.S) # paylaşım etiketleri yalnız yayında gerekli
+s=s.replace('</head>','<style>\n'+R('haber.css')+'</style>\n</head>')
 s=s.replace('<script src="tema.js"></script>','<script>\n'+R('tema.js')+'</script>')
 s=s.replace('<link rel="stylesheet" href="ortak.css">','<style>\n'+R('ortak.css')+'.altsayfa .spo h2{display:none}.altsayfa #tedarikci{margin-top:18px}\n</style>')
 for f in ('icerik.js','haberler.js','ortak.js','haber.js','ust.js','alt.js'):

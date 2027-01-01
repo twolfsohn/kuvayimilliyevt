@@ -126,11 +126,11 @@
   </section>
 
   <section class="pnl" id="p-tribun-rehberi" aria-label="Tribün rehberi" hidden>
-    <div class="slb"><div class="m"><h2 id="rad"></h2><p>Avrasya Voleybol Ligi’ndeki tüm maçlarımız bu salonda. Yerini al, sesini duyur!</p><div class="yol" id="ryol"></div></div>
+    <div class="slb"><div class="m"><h2 id="rad"></h2><p id="rmet"></p><div class="yol" id="ryol"></div></div>
       <div class="hrt"><div class="hy"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M12 22s8-7.500 8-13a8 8 0 1 0-16 0c0 5.500 8 13 8 13Z" fill="#e4082c"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg><a id="rgit" class="btn b2" target="_blank" rel="noopener">Haritayı Google Maps’te aç</a></div><iframe id="rhrt" title="Salonun Google Maps üzerindeki yeri" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div>
-    <img class="slf" src="img/salon.webp" width="1920" height="1440" loading="lazy" alt="Salonun tribünden görünüşü: turuncu ve gri zeminli saha, voleybol filesi, sahanın kenarında turuncu koltuklu tribün">
-    <dl class="slk"><div><dt>Giriş</dt><dd>Ücretsiz</dd></div><div><dt>Seyirci kapasitesi</dt><dd id="rkap"></dd></div><div><dt>Tuvalet</dt><dd>Mevcut</dd></div><div><dt>Büfe</dt><dd>Mevcut</dd></div></dl>
-    <div class="mtr"><h2>En kolayı metro</h2><p class="ht"><img src="img/m4.webp" width="40" height="40" alt="M4"> Kadıköy - Sabiha Gökçen Havalimanı metro hattı</p><div id="rsem"></div></div>
+    <img class="slf" id="rfot" src="img/salon.webp" width="1920" height="1440" loading="lazy" alt="Salonun tribünden görünüşü: turuncu ve gri zeminli saha, voleybol filesi, sahanın kenarında turuncu koltuklu tribün">
+    <dl class="slk"><div><dt>Giriş</dt><dd id="rgir"></dd></div><div><dt>Seyirci kapasitesi</dt><dd id="rkap"></dd></div><div><dt>Tuvalet</dt><dd id="rtuv"></dd></div><div><dt>Büfe</dt><dd id="rbuf"></dd></div></dl>
+    <div class="mtr"><h2 id="rmtr"></h2><p class="ht"><img src="img/m4.webp" width="40" height="40" alt="M4"> <span id="rhat"></span></p><div id="rsem"></div></div>
   </section>
   <section class="pnl" id="p-kvm-quiz" aria-label="KVM Quiz" hidden><div class="qz" id="qz"></div></section>
   <section class="pnl" id="p-tribun-galerisi" aria-label="Tribün galerisi" hidden>
@@ -231,6 +231,11 @@ $('kpay').onclick = async () => { if (!tamam()) return; try { await navigator.sh
 /* --- Tribün rehberi --- */
 const S = C.salon, YOL = [['Google Maps', `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(S.konum)}`], ['Apple Maps', `https://maps.apple.com/?daddr=${S.konum}`]];
 {
+const R = C.rehber; [['rmet', 'metin'], ['rgir', 'giris'], ['rtuv', 'tuvalet'], ['rbuf', 'bufe'], ['rmtr', 'metro'], ['rhat', 'hat']].forEach(([y, f]) => $(y).textContent = R[f]);
+if (R.foto !== 'img/salon.webp') { $('rfot').src = R.foto; $('rfot').alt = 'Salonumuz'; }
+/* haritadaki yazılar: salonun adı ve uyarı satırlara bölünür */
+const bol = (t, n) => t.split(' ').reduce((l, k) => { l.length && (l.at(-1) + ' ' + k).length <= n ? l[l.length - 1] += ' ' + k : l.push(k); return l; }, []), YUR = R.yuru.replace(/ yürüyüş$/, ''), SAL = bol(S.ad, 28), UY = bol(R.uyari || '', 31);
+const yazi = (l, x, y, ar, ek) => l.map((t, i) => `<text x="${x}" y="${y + i * ar}" ${ek}>${e(t)}</text>`).join('');
 $('rad').textContent = S.ad; $('rkap').textContent = `${S.kapasite} kişi`;
 $('ryol').innerHTML = YOL.map(([a, u]) => `<a class="btn" href="${e(u)}" target="_blank" rel="noopener">${a} ile yol tarifi</a>`).join('');
 /* sayfanın gösterildiği yer haritayı engellerse hata ekranı yerine bağlantı çıkar */
@@ -238,22 +243,22 @@ document.addEventListener('securitypolicyviolation', v => { if (/^(frame|child|d
 $('rgit').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.konum)}`;
 const P = '#e71f77', yuru = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" fill="#e4082c" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.800 13 19 13v-2c-1.900 0-3.500-1-4.300-2.400l-1-1.600c-.4-.6-1-1-1.700-1-.3 0-.5.1-.8.1L6 8.300V13h2V9.600l1.800-.7"/>`;
 const dur = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${P}" stroke-width="7"/>`, ist = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="#fff"/><image href="img/m4.webp" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>`;
-const cikis = (x, y) => `<rect x="${x - 66}" y="${y}" width="132" height="52" rx="12" fill="#0033a0"/><text x="${x}" y="${y + 35}" text-anchor="middle" font-size="25" class="k" style="fill:#fff">4. çıkış</text>`;
+const cikis = (x, y) => `<rect x="${x - 66}" y="${y}" width="132" height="52" rx="12" fill="#0033a0"/><text x="${x}" y="${y + 35}" text-anchor="middle" font-size="25" class="k" style="fill:#fff">${e(R.cikis)}</text>`;
 const salon = (x, y) => `<path d="M${x - 92} ${y + 150}V${y + 48}Q${x} ${y - 30} ${x + 92} ${y + 48}V${y + 150}Z" fill="#0033a0"/><path d="M${x - 104} ${y + 52}Q${x} ${y - 42} ${x + 104} ${y + 52}" fill="none" stroke="#e4082c" stroke-width="11" stroke-linecap="round"/><image href="img/arma.webp" x="${x - 50}" y="${y + 28}" width="100" height="112"/>`;
-const ETK = 'M4 hattında Bostancı istasyonunda in, dördüncü çıkıştan çık, 6-7 dakika yürü. Kozyatağı ile Küçükyalı arasındaki istasyon. M8 hattının Bostancı istasyonu farklı bir yerde.';
+const ETK = e(`M4 hattında ${R.istasyon} istasyonunda in, ${R.cikis} kapısından çık, ${R.yuru}. Kozyatağı ile Küçükyalı arasındaki istasyon. ${R.uyari}`), IST = e(R.istasyon.toLocaleUpperCase('tr'));
 const atla = x => `<path d="M${x - 24} 126h48" stroke="#f1f4fa" stroke-width="16"/><path d="M${x - 20} 126h42" stroke="${P}" stroke-width="12" stroke-dasharray="8 9"/>`;
 $('rsem').innerHTML = `<svg class="gn" viewBox="0 0 1200 538" role="img" aria-label="${ETK}"><path d="M100 126H1100" stroke="${P}" stroke-width="14"/>${atla(235)}${atla(960)}
 ${dur(100, 126)}${dur(370, 126)}${dur(820, 126)}${dur(1100, 126)}
 <g text-anchor="middle" font-size="22"><text x="100" y="86">Kadıköy</text><text x="370" y="86">Kozyatağı</text><text x="820" y="86">Küçükyalı</text><text x="1100" y="60">Sabiha Gökçen</text><text x="1100" y="86">Havalimanı</text></g>
-<text x="595" y="68" text-anchor="middle" font-size="58" class="b">BOSTANCI</text><path d="M595 160V240" stroke="#0033a0" stroke-width="6"/>${ist(595, 126, 34)}${cikis(595, 232)}
-<path d="M595 292V330Q595 400 670 400H872" fill="none" stroke="#e4082c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 19"/>${yuru(676, 324, 2.3)}<text x="736" y="350" font-size="27" class="k y">6-7 dakika</text><text x="736" y="376" font-size="22">yürüyüş</text>
-${salon(990, 292)}<text x="990" y="478" text-anchor="middle" font-size="23" class="k">Bostancı Rumeli Üniversitesi</text><text x="990" y="504" text-anchor="middle" font-size="23" class="k">Spor Salonu</text>
-<g font-size="22"><text x="100" y="376" class="k">M8 ile karıştırma!</text><text x="100" y="406" class="g">M8 hattının Bostancı istasyonu</text><text x="100" y="434" class="g">farklı bir yerde.</text></g></svg>
+<text x="595" y="68" text-anchor="middle" font-size="58" class="b">${IST}</text><path d="M595 160V240" stroke="#0033a0" stroke-width="6"/>${ist(595, 126, 34)}${cikis(595, 232)}
+<path d="M595 292V330Q595 400 670 400H872" fill="none" stroke="#e4082c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 19"/>${yuru(676, 324, 2.3)}<text x="736" y="350" font-size="27" class="k y">${e(YUR)}</text><text x="736" y="376" font-size="22">yürüyüş</text>
+${salon(990, 292)}${yazi(SAL, 990, 478, 26, 'text-anchor="middle" font-size="23" class="k"')}
+<g font-size="22">${yazi(UY, 100, 390, 29, 'class="g"')}</g></svg>
 <svg class="dr" viewBox="0 0 360 690" role="img" aria-label="${ETK}"><path d="M0 118H360" stroke="${P}" stroke-width="12"/>${dur(52, 118)}${dur(308, 118)}
-<text x="180" y="58" text-anchor="middle" font-size="50" class="b">BOSTANCI</text><g text-anchor="middle" font-size="16"><text x="52" y="156">Kozyatağı</text><text x="308" y="156">Küçükyalı</text><text x="52" y="176" class="g">Kadıköy yönü</text><text x="292" y="176" class="g">Havalimanı yönü</text></g>
+<text x="180" y="58" text-anchor="middle" font-size="50" class="b">${IST}</text><g text-anchor="middle" font-size="16"><text x="52" y="156">Kozyatağı</text><text x="308" y="156">Küçükyalı</text><text x="52" y="176" class="g">Kadıköy yönü</text><text x="292" y="176" class="g">Havalimanı yönü</text></g>
 <path d="M180 150V220" stroke="#0033a0" stroke-width="6"/>${ist(180, 118, 32)}${cikis(180, 208)}
-<path d="M180 274V392" stroke="#e4082c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/>${yuru(106, 300, 2.3)}<text x="204" y="330" font-size="24" class="k y">6-7 dakika</text><text x="204" y="354" font-size="19">yürüyüş</text>
-${salon(180, 414)}<g text-anchor="middle"><text x="180" y="594" font-size="19" class="k">Bostancı Rumeli Üniversitesi</text><text x="180" y="617" font-size="19" class="k">Spor Salonu</text><text x="180" y="652" font-size="16" class="g">M8 hattının Bostancı istasyonu</text><text x="180" y="672" font-size="16" class="g">farklı bir yerde, karıştırma!</text></g></svg>`;
+<path d="M180 274V392" stroke="#e4082c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/>${yuru(106, 300, 2.3)}<text x="204" y="330" font-size="24" class="k y">${e(YUR)}</text><text x="204" y="354" font-size="19">yürüyüş</text>
+${salon(180, 414)}<g text-anchor="middle">${yazi(SAL, 180, 594, 23, 'font-size="19" class="k"')}${yazi(UY, 180, 652, 20, 'font-size="16" class="g"')}</g></svg>`;
 }
 
 /* --- Maç takvimi: icerik.js içindeki maçlardan oluşur, maç verisi güncellenince kendiliğinden değişir --- */
@@ -298,7 +303,7 @@ $('ttarih').textContent = C.veriTarihi; ciz(); macYaz();
 {
 const T = C.tribun, ad = [...$('tg').querySelectorAll('[data-f]')].map(x => x.dataset.f); let no = 0;
 const olcu = { atki: [2600, 546], pankart: [1700, 991], bayrak: [1100, 1572], top: [1700, 1263], yedek: [1500, 1106], yumruk: [1700, 1161], tesekkur: [1700, 935], selam: [1100, 1565] };
-$('tg').querySelectorAll('[data-f]').forEach((x, i) => { const a = x.dataset.f, [w, h] = olcu[a], g = `<img src="${T[a][0]}" width="${w}" height="${h}" alt="${e(T[a][1])}"${i ? ' loading="lazy"' : ''}>`; x.innerHTML = `<button aria-haspopup="dialog">${i ? g : `<picture><source media="(max-width:760px)" srcset="img/tribun/atki-telefon.webp">${g}</picture>`}</button>`; x.firstChild.onclick = () => { no = i; goster(); $('tgd').showModal(); document.documentElement.style.overflow = 'hidden'; }; });
+$('tg').querySelectorAll('[data-f]').forEach((x, i) => { const a = x.dataset.f, [w, h] = olcu[a], g = `<img src="${T[a][0]}" width="${w}" height="${h}" alt="${e(T[a][1])}"${i ? ' loading="lazy"' : ''}>`; x.innerHTML = `<button aria-haspopup="dialog">${i || T[a][0] !== 'img/tribun/atki.webp' ? g : `<picture><source media="(max-width:760px)" srcset="img/tribun/atki-telefon.webp">${g}</picture>`}</button>`; x.firstChild.onclick = () => { no = i; goster(); $('tgd').showModal(); document.documentElement.style.overflow = 'hidden'; }; });
 const goster = () => { const [f, m, t, k] = T[ad[no]]; $('tgi').src = f; $('tgi').alt = m; $('tgy').textContent = t + (k ? `. Fotoğraf: ${k}` : ''); };
 const git = y => { no = (no + y + ad.length) % ad.length; goster(); };
 $('tgo').onclick = () => git(-1); $('tgs').onclick = () => git(1); $('tgx').onclick = () => $('tgd').close();

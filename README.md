@@ -2,10 +2,9 @@
 
 https://kuvayimilliyevt.org
 
-- `docs/`: yayındaki site. İçerik `docs/icerik.js` ve `docs/haberler.js` dosyalarında.
-- `araclar/haber-yap.js`: haber sayfalarını ve site haritasını üretir (`node araclar/haber-yap.js`).
-- `araclar/paylasim.py`: haberlerin paylaşım görsellerini üretir.
-- Açıklama haberlerinin sabit görselleri: `docs/img/haber/aciklama-kulup.webp` (kulüp ve A Takım, kırmızı) ve `docs/img/haber/aciklama-doga-ata.webp` (Kuvâ-yi Milliye Doğa Ata, mavi). Haberin `foto` alanına yazılır.
-- `araclar/build.py`: tek dosyalık önizleme üretir (depo klasöründe `python3 araclar/build.py`).
+- `icerik/site.json`: sitenin bütün içeriği. Kulüp Yönetim Sistemi'nde "Yayınla" denince burası değişir, **elle düzenlenmez**.
+- `docs/`: yayındaki site. `icerik.js`, `haberler.js`, `veri.json`, `sitemap.xml` ve `haber/` klasörü `site.json` dosyasından üretilir.
+- `araclar/uret.mjs`: içerik dosyalarını üreten kod. Kulüp Yönetim Sistemi de aynı dosyayı kullanır; burada değişirse oraya da kopyalanır.
+- `araclar/haber-yap.mjs`: aynı işi elle yapar (`node araclar/haber-yap.mjs`). `araclar/build.py`: tek dosyalık önizleme üretir.
 
 Logolar, fotoğraflar ve metinler Kuvâ-yi Milliye VT'ye ve hak sahiplerine aittir, izinsiz kullanılamaz.
