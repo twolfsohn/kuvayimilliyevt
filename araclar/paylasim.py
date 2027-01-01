@@ -8,7 +8,7 @@ for i,f in re.findall(r"\{ id: '([^']+)'.*?foto: '([^']+)'",open(K+'haberler.js'
     c=K+f'img/paylasim/{i}.jpg'
     if os.path.exists(c):continue
     m=Image.open(K+f).convert('RGB');w,h=m.size;nh=round(w*630/1200)
-    if nh<=h:y=round((h-nh)*UST.get(i,.3));m=m.crop((0,y,w,y+nh))
+    if nh<=h:y=round((h-nh)*(.5 if '/aciklama' in f else UST.get(i,.3)));m=m.crop((0,y,w,y+nh))
     else:nw=round(h*1200/630);x=(w-nw)//2;m=m.crop((x,0,x+nw,h))
     m=m.resize((1200,630),Image.LANCZOS)
     for q in(86,78,70,60):
