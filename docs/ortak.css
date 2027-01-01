@@ -1,0 +1,80 @@
+/* Tüm sayfaların ortak görünümü: fontlar, renkler, logo alanı ve footer */
+/* Saira (SIL Open Font License). Satır ölçüleri düzene göre sabitlendi; font değişirse yalnız bu satırlar değişir */
+@font-face{font-family:KvmMetin;src:url(font/saira-semi-condensed-600-latin-ext.woff2);font-weight:700;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:KvmMetin;src:url(font/saira-semi-condensed-600-latin.woff2);font-weight:700;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:KvmMetin;src:url(font/saira-semi-condensed-900-latin-ext.woff2);font-weight:900;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:KvmMetin;src:url(font/saira-semi-condensed-900-latin.woff2);font-weight:900;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:KvmBaslik;src:url(font/saira-condensed-900-latin-ext.woff2);font-weight:900;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:KvmBaslik;src:url(font/saira-condensed-900-latin.woff2);font-weight:900;font-display:swap;ascent-override:105%;descent-override:35%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{color-scheme:light;--lac:#0033a0;--kir:#e4082c;--koyu:#001f66;--acik:#f1f4fa;--ink:#0b1a3d;--gri:#55617d;--cizgi:#d9dfec;--g:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:700 17px/1.5 KvmMetin,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+img,svg{display:block}
+h2{font:900 clamp(40px,6vw,72px)/.95 KvmBaslik,KvmMetin,sans-serif;text-transform:uppercase;color:var(--lac)}
+:focus-visible{outline:3px solid var(--kir);outline-offset:3px}
+.w{max-width:1440px;margin:auto;padding-inline:var(--g)}
+.ust{display:flex;align-items:end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.serit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.serit::-webkit-scrollbar{display:none}
+.serit>*{flex:none;scroll-snap-align:start}
+.ok{display:flex;gap:8px}.ok button{width:48px;height:48px;border-radius:50%;border:2px solid var(--lac);color:var(--lac);display:grid;place-items:center;transition:.2s}.ok button:hover{background:var(--lac);color:#fff}
+.ok svg,.ik{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:900;text-transform:uppercase;white-space:nowrap;transition:.2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Header ve menü */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--cizgi)}
+header .w{display:flex;align-items:center;gap:20px;height:84px;max-width:1440px;padding-inline:clamp(16px,2vw,28px)}
+.sik nav .ana{font-size:15px}
+.logo{position:relative;z-index:1;flex:none;align-self:flex-start;margin-top:6px}.logo img{height:104px;width:auto;filter:drop-shadow(0 3px 6px #001f6633)}
+nav{flex:1}nav>ul{display:flex;justify-content:space-evenly;gap:12px}
+nav li{position:relative;flex:none}
+nav .ana{display:flex;align-items:center;gap:5px;height:84px;font-weight:900;font-size:16px;text-transform:uppercase;white-space:nowrap;border-block:4px solid transparent}
+nav li:hover .ana,nav .ana[aria-expanded=true]{color:var(--kir);border-bottom-color:var(--kir)}
+nav .ana svg{width:12px;height:12px;stroke-width:3}
+.alt{display:none;position:absolute;left:-20px;top:84px;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 18px 40px #001f6626;padding:10px;min-width:260px}
+.alt :is(button,a){display:block;width:100%;text-align:start;padding:11px 14px;border-radius:9px}.alt :is(button,a):hover{background:var(--acik);color:var(--lac)}
+nav li:hover .alt,.ana[aria-expanded=true]+.alt{display:block}
+.sag{display:flex;gap:8px;flex:none}.sag .btn{font-size:16px;padding:0 16px;min-height:46px}
+.mag{background:var(--kir);color:#fff}.mag:hover{background:#b80522}
+.ham{display:none;width:46px;height:46px;place-items:center;color:var(--lac)}.ham .ik{width:28px;height:28px}
+.dar .ham{display:grid}.dar .sag{margin-inline-start:auto}
+.dar nav{display:none;position:absolute;inset:85px 0 auto;background:#fff;max-height:calc(100vh - 85px);overflow:auto;padding:28px var(--g) 28px calc(var(--g) + 100px);box-shadow:0 24px 40px #001f6633}
+.dar nav.acik{display:block}.dar nav>ul{display:block}.dar nav .ana{width:100%;height:54px;font-size:22px;justify-content:space-between;border:0;border-bottom:1px solid var(--cizgi)}
+.dar .alt,.dar nav li:hover .alt{display:none;position:static;box-shadow:none;padding:4px 0 12px}.dar .ana[aria-expanded=true]+.alt{display:block!important}
+@media(max-width:600px){header .w{height:70px;gap:6px}.logo img{height:78px}.dar nav{top:71px;padding:36px var(--g) 28px}.sag .btn{padding:0 11px;font-size:15px;min-height:44px}}
+@media(max-width:350px){.sag{gap:4px}.sag .btn{padding:0 8px;font-size:14px}.ham{width:40px}}
+
+/* Alt sayfalar */
+.sayfa{padding-top:clamp(44px,5vw,72px)}
+.sayfa h1{font:900 clamp(48px,7vw,88px)/.95 KvmBaslik,KvmMetin,sans-serif;text-transform:uppercase;color:var(--lac)}
+.sayfa h3{font:900 clamp(28px,3vw,38px)/1 KvmBaslik,KvmMetin,sans-serif;text-transform:uppercase;color:var(--lac);margin:48px 0 18px}
+.alti{color:var(--gri);font-size:18px;margin-top:12px}
+.sekmeler{display:flex;gap:clamp(18px,3vw,40px);border-bottom:2px solid var(--cizgi);margin-top:28px;overflow-x:auto;scrollbar-width:none}
+.sekmeler a{flex:none;font-weight:900;font-size:clamp(17px,2vw,20px);color:var(--gri);padding:14px 0;border-bottom:5px solid transparent;margin-bottom:-2px}
+.sekmeler a:hover{color:var(--lac)}.sekmeler a[aria-current]{color:var(--lac);border-color:var(--kir)}
+.pnl{padding-top:32px}.kay2{color:var(--gri);font-size:15px;margin-top:24px}.kay2 a{text-decoration:underline;text-underline-offset:3px}
+
+/* Canlı yayın bağlantısı: fikstür ve maç takvimi */
+.yyn{display:flex;width:fit-content;max-width:100%;align-items:center;gap:7px;margin:0 auto;padding:6px 8px 16px;font-size:15px;line-height:1.25;color:var(--gri)}.yyn:hover{color:var(--kir);text-decoration:underline;text-underline-offset:3px}.yyn .ik{width:18px;height:18px;flex:none;stroke-width:2;color:var(--kir)}.sirada .yyn{color:#fff;padding:12px 0 0}.sirada .yyn .ik{color:#fff}
+
+/* Formalı kadro listesi ve teknik kadro: Takımlar ve Tarihçe */
+.fk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 20px;text-align:center}
+.fk svg{width:min(100%,158px);margin:0 auto 12px}.fk b{display:block;font-weight:900;font-size:19px;line-height:1.15}.fk span{display:block;color:var(--gri);font-size:16px;margin-top:4px}
+@media(max-width:1000px){.fk{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.fk{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 10px}.fk b{font-size:16px}.fk span{font-size:14px}}
+.fk em{display:inline-block;background:var(--kir);color:#fff;font-style:normal;font-size:14px;line-height:1;padding:6px 10px;border-radius:7px;margin-top:8px}
+.ekip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}.ekip li{border-top:2px solid var(--lac);padding:16px 0 26px}.ekip span{color:var(--gri);font-size:16px}.ekip b{display:block;font:900 30px/1.05 KvmBaslik,sans-serif;text-transform:uppercase;color:var(--ink);margin-top:4px}
+
+/* Logo alanı ve footer */
+.spo{--lg:min(250px,calc((100vw - 2*var(--g))/5));padding-block:clamp(56px,6vw,88px);text-align:center}
+.spo h2{font:700 18px/1.2 KvmMetin,sans-serif;text-transform:none;color:var(--gri)}
+.spo ul{display:flex;justify-content:center;margin-top:6px}.spo ul+h2{margin-top:clamp(28px,3vw,40px)}.spo ul+ul{margin-top:18px}
+.spo li{flex:none;width:var(--lg)}.spo #tedarikci li{width:calc(var(--lg)*.8)}
+.lg{display:block;border-radius:16px}.lg img{width:100%;height:auto}a.lg{transition:background .2s}a.lg:hover{background:var(--acik)}
+@media(max-width:600px){.spo{--lg:calc((100vw - 2*var(--g))/2.4)}#destekci{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}#destekci::-webkit-scrollbar{display:none}#destekci li{scroll-snap-align:center}}
+.son{border-top:1px solid var(--cizgi)}.son .w{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:32px}
+.son .k{display:flex;align-items:center;gap:18px;font:900 28px/1 KvmBaslik,sans-serif;text-transform:uppercase;color:var(--lac)}.son .k img{height:96px}
+.son .k>a{flex:none}.son .k p{font:700 11px/1.4 KvmMetin,sans-serif;text-transform:none;color:var(--gri);margin-top:7px;max-width:330px}
+.son .b{display:flex;gap:10px;flex-wrap:wrap}.son .btn{background:var(--lac);color:#fff;text-transform:none}.son .btn:hover{background:var(--kir)}
+#uyari{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--koyu);color:#fff;padding:14px 22px;border-radius:12px;visibility:hidden;transition:transform .3s,visibility .3s;z-index:30;width:max-content;max-width:calc(100vw - 32px)}#uyari.v{visibility:visible;transform:translate(-50%,0)}

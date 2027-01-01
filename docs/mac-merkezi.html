@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Maç Merkezi | Kuvâ-yi Milliye VT</title>
+<meta name="description" content="Kuvâ-yi Milliye Doğa Ata fikstürü, puan durumu ve oyuncu istatistikleri.">
+<!--paylasim-->
+<link rel="canonical" href="https://kuvayimilliyevt.org/mac-merkezi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuvâ-yi Milliye VT">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://kuvayimilliyevt.org/mac-merkezi.html">
+<meta property="og:title" content="Maç Merkezi | Kuvâ-yi Milliye VT">
+<meta property="og:description" content="Kuvâ-yi Milliye Doğa Ata fikstürü, puan durumu ve oyuncu istatistikleri.">
+<meta property="og:image" content="https://kuvayimilliyevt.org/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kuvâ-yi Milliye amblemi ve #ORuhÖlmez">
+<meta name="twitter:card" content="summary_large_image">
+<!--/paylasim-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="96x96" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon-telefon.png">
+<link rel="stylesheet" href="ortak.css">
+</head>
+<body>
+<header id="ust"></header>
+
+<!--sayfa-->
+<main id="mm" class="sayfa">
+<style>
+.sirada{background:var(--lac);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;text-align:center}
+.sirada .t{display:grid;gap:14px;justify-items:center;font:900 clamp(24px,3vw,40px)/1 KvmBaslik,sans-serif;text-transform:uppercase}
+.sirada .t span{background:#fff;border-radius:50%;width:clamp(112px,13vw,176px);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.sirada .t span{position:relative}.sirada .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sirada .t .biz{inset:10%;width:80%;height:80%}
+.sirada .o{line-height:1.35}.sirada .o b{display:block;font:900 clamp(40px,5.4vw,76px)/1 KvmBaslik,sans-serif;margin:8px 0}.sirada .o small{font-size:16px;display:block}
+@media(max-width:700px){.sirada{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sirada .o{grid-column:1/-1;grid-row:1}}
+
+.ms{border-top:1px solid var(--cizgi)}.ms:last-of-type{border-bottom:1px solid var(--cizgi)}
+.ms>:is(summary,div.s){display:grid;grid-template-columns:150px minmax(0,1fr) 116px minmax(0,1fr) 120px;gap:16px;align-items:center;padding:16px 8px;list-style:none}
+.ms summary{cursor:pointer}.ms summary::-webkit-details-marker{display:none}.ms summary:hover{background:var(--acik)}
+.ms .z{color:var(--gri);font-size:16px;line-height:1.3}.ms .z b{display:block;color:var(--ink)}
+.ms .tm{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;line-height:1.1}.ms .tm img{width:52px;height:52px;object-fit:contain;flex:none}.ms .tm img.rk{border-radius:50%;box-shadow:0 0 0 1px var(--cizgi)}
+.ms .tm.sol{justify-content:flex-end;text-align:end;flex-direction:row}
+.ms .sk{font:900 44px/1 KvmBaslik,sans-serif;text-align:center;white-space:nowrap;color:var(--gri)}.ms .sk .k{color:var(--kir)}.ms .sk.saat{font-size:32px;color:var(--lac)}
+.ms .d{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:16px;color:var(--gri)}.ms .d.g{color:var(--lac)}.ms .d svg{width:16px;height:16px;transition:transform .2s;flex:none}.ms[open] .d svg{transform:rotate(180deg)}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);padding:12px 8px 32px}
+.dt h4{margin:0 0 8px;font-size:17px;font-weight:900;color:var(--lac)}
+#mm table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#mm :is(th,td){padding:9px 6px;text-align:center;border-bottom:1px solid var(--cizgi)}#mm th{color:var(--gri);font-size:15px}#mm :is(th,td).ad{text-align:start}
+.dt td{font-size:16px}.dt td.k{color:var(--kir);font-weight:900}
+@media(max-width:800px){.ms>:is(summary,div.s){grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:8px;padding-inline:0}.ms .z{grid-column:1/-1;display:flex;justify-content:space-between;grid-row:1}.ms .z b{display:inline}.ms .d{grid-column:1/-1;justify-content:center;font-size:15px}.ms .tm,.ms .tm.sol{flex-direction:column;text-align:center;justify-content:start;font-size:16px;gap:8px}.ms .tm.sol{flex-direction:column-reverse}.ms .sk{font-size:38px}.ms .sk.saat{font-size:26px}.dt{grid-template-columns:minmax(0,1fr);padding-inline:0}}
+
+.ku i,.acik i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--lac);color:#fff;font:900 14px/1 KvmMetin,sans-serif}.ku i.gr,.acik i.gr{background:#fff;color:var(--lac);box-shadow:inset 0 0 0 2px var(--lac)}
+.ku small{display:block;font-size:13px;color:var(--gri);line-height:1.2;margin-top:2px}#mm .ku td{padding-inline:3px;color:var(--gri)}#mm .ku td.ad,.ku td b{color:var(--ink)}.ku td:last-child{white-space:nowrap}
+.acik{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--gri);font-size:15px;margin-top:12px}.acik i.gr{margin-inline-start:12px}
+.dg li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:16px;padding:6px 0}.dg span{color:var(--gri);min-width:92px}.dg svg{width:17px;height:17px;color:var(--kir)}.dg b{font-weight:900}
+.pt td{font-size:19px;height:68px}.pt .ad>div{display:flex;align-items:center;gap:14px;font-weight:900;line-height:1.1}.pt img{width:46px;height:46px;object-fit:contain;border-radius:50%;flex:none}.pt .biz img{border-radius:0}
+.pt td:first-child{width:52px;color:var(--gri)}.pt .p{font:900 28px/1 KvmBaslik,sans-serif;color:var(--lac)}
+#mm .pt .biz td{background:var(--lac);color:#fff;border-color:var(--lac)}#mm .pt .biz img{background:#fff;padding:3px;border-radius:8px}#mm .pt tr.son8 td{border-bottom:4px solid var(--kir)}
+.anah{display:flex;align-items:center;gap:10px;color:var(--gri);font-size:16px;margin-top:16px}.anah i{width:28px;height:4px;background:var(--kir)}
+@media(max-width:700px){.pt td{font-size:16px;height:60px}.pt .gz{display:none}.pt img{width:34px;height:34px}.pt .ad>div{gap:9px}#mm .pt :is(th,td){padding-inline:4px}.pt td:first-child{width:28px}.pt .p{font-size:23px}}
+
+.rk4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:2px solid var(--lac)}.rk4 li{padding:20px 12px;color:var(--gri);font-size:16px;line-height:1.25}.rk4 b{display:block;font:900 clamp(38px,4.6vw,62px)/1 KvmBaslik,sans-serif;color:var(--lac);margin-bottom:6px;white-space:nowrap}
+.lid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lid>li{background:var(--acik);border-radius:24px;overflow:hidden}
+.lid .u{position:relative;height:300px;padding:22px;overflow:hidden}.lid .u img{position:absolute;right:-34px;bottom:0;height:285px;width:auto}.lid .u h4{margin:0;font-size:18px;font-weight:900;color:var(--gri)}.lid .u b{display:block;font:900 104px/.95 KvmBaslik,sans-serif;color:var(--kir);margin-top:10px}
+.lid .n{background:var(--lac);color:#fff;padding:14px 22px;font:900 28px/1.05 KvmBaslik,sans-serif;text-transform:uppercase}
+.lid ol{margin:0;padding:10px 22px 16px;list-style:none}.lid ol li{display:flex;justify-content:space-between;padding:7px 0}.lid ol li+li{border-top:1px solid var(--cizgi)}
+@media(max-width:1000px){.lid{grid-template-columns:minmax(0,1fr)}.rk4{grid-template-columns:repeat(6,minmax(0,1fr))}.rk4 li{grid-column:span 2}.rk4 li:nth-child(n+4){grid-column:span 3}}
+.kaydir{overflow-x:auto}.it td{font-size:18px;height:56px;white-space:nowrap}.it th button{white-space:nowrap}.it th button{min-height:44px;padding-inline:6px;color:var(--gri)}.it th button:hover{color:var(--lac)}.it th[aria-sort=descending] button{color:var(--lac);font-weight:900;border-bottom:4px solid var(--kir)}
+.it td.sc{color:var(--lac);font-weight:900}.it .ad>div{display:flex;align-items:center;line-height:1.2}.it .ad b{flex:none;width:46px;font:900 24px/1 KvmBaslik,sans-serif;color:var(--kir)}
+@media(max-width:900px){.it td{font-size:16px}#mm .it :is(th,td){padding-inline:10px}#mm .it .ad{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--cizgi);padding-inline-start:0}#mm .it td.ad{width:148px;min-width:148px;white-space:normal}.it .ad b{width:34px;font-size:20px}}
+</style>
+<div class="w">
+  <h1>Maç Merkezi</h1>
+  <p class="alti">Kuvâ-yi Milliye Doğa Ata, <span id="mmsezon"></span></p>
+  <nav class="sekmeler" aria-label="Maç Merkezi bölümleri" style="flex:none"><a href="#fikstur">Fikstür</a><a href="#puan-durumu">Puan durumu</a><a href="#istatistikler">İstatistikler</a></nav>
+  <section class="pnl" id="p-fikstur" aria-label="Fikstür"></section>
+  <section class="pnl" id="p-puan-durumu" aria-label="Puan durumu" hidden></section>
+  <section class="pnl" id="p-istatistikler" aria-label="İstatistikler" hidden></section>
+  <p class="kay2">Veriler <a href="https://avrasyaligi.com/takim/kuvay-i-milliye-doga-ata-vt" target="_blank" rel="noopener">avrasyaligi.com</a> kaynağından alındı, <span id="mmtarih"></span>.</p>
+</div>
+</main>
+<!--/sayfa-->
+
+<footer id="alt"></footer>
+<script src="icerik.js"></script>
+<script src="ortak.js"></script>
+<script src="ust.js"></script>
+<script src="alt.js"></script>
+<!--betik-->
+<script>
+{
+const C = ICERIK, $ = s => document.getElementById(s);
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const { BIZ, kisi, adi, maclar, biten, top, goster, YAYIN } = KVM;
+$('mmsezon').textContent = C.sezon.ad; $('mmtarih').textContent = C.veriTarihi;
+
+/* --- Fikstür --- */
+const takim = (m, bizMi, sol) => { const i = bizMi ? '<img src="img/doga-ata.webp" alt="">' : `<img class="rk" src="${e(m.logo)}" alt="">`, a = `<span>${bizMi ? BIZ : e(m.rakip)}</span>`; return `<div class="tm${sol ? ' sol' : ''}">${sol ? a + i : i + a}</div>`; };
+const kadroSt = m => m.kd.map(no => m.st.find(o => o.no === no) || { no, sayi: 0, ace: 0, blok: 0 }).sort((a, b) => b.sayi - a.sayi || b.ace - a.ace || a.no - b.no);
+const satir = m => {
+  const b = m.durum === 'bitti', g = m.biz > m.onlar, ev = m.evSahibi;
+  const skor = b ? `<div class="sk"><span class="${ev === g ? 'k' : ''}">${ev ? m.biz : m.onlar}</span> - <span class="${ev !== g ? 'k' : ''}">${ev ? m.onlar : m.biz}</span></div>` : `<div class="sk saat">${e(m.saat)}</div>`;
+  const ic = `<div class="z"><b>${e(m.gun)}</b> ${m.haftaGunu}${b ? `, ${e(m.saat)}` : ''}</div>${takim(m, ev, true)}${skor}${takim(m, !ev)}<div class="d ${g ? 'g' : ''}">${b ? (g ? 'Galibiyet' : 'Mağlubiyet') + '<svg class="ik" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>' : ev ? 'Ev sahibi' : 'Deplasman'}</div>`;
+  if (!b) return `<div class="ms"><div class="s">${ic}</div>${YAYIN}</div>`;
+  const sira = ev ? [0, 1] : [1, 0], ad = i => i ? e(m.rakip) : BIZ;
+  return `<details class="ms"><summary>${ic}</summary><div class="dt">
+    <div><h4>Setler</h4><table><tr><th class="ad">Takım</th>${m.set.map((_, i) => `<th>${i + 1}</th>`).join('')}</tr>${sira.map(i => `<tr><td class="ad">${ad(i)}</td>${m.set.map(s => `<td class="${s[i] > s[1 - i] ? 'k' : ''}">${s[i]}</td>`).join('')}</tr>`).join('')}</table><p class="kay2" style="margin:14px 0 26px">${ev ? 'Ev sahibi' : 'Deplasman'}, ${e(m.yer)}</p>
+      <h4>Oyuncularımız</h4><table><tr><th class="ad">Oyuncu</th><th>Sayı</th><th>Ace</th><th>Blok</th></tr>${kadroSt(m).map(o => `<tr><td class="ad">${adi(o.no)}</td><td>${o.sayi}</td><td>${o.ace}</td><td>${o.blok}</td></tr>`).join('')}</table></div>
+    <div><h4>Set bazlı oyuncu kullanımı</h4><table class="ku"><tr><th class="ad">Oyuncu</th>${m.set.map((_, i) => `<th>${i + 1}</th>`).join('')}<th>Süre</th></tr>${m.ku.map(o => `<tr><td class="ad">${adi(o.no)}</td>${o.set.map(x => `<td>${x === '-' ? '–' : `<i class="${x[0] === 'G' ? 'gr' : ''}">${x[0]}</i><small>${x.slice(1)}′</small>`}</td>`).join('')}<td><b>${o.sure}</b> dk</td></tr>`).join('')}</table>
+      <p class="acik"><i>İ</i> ilk altıda başladı <i class="gr">G</i> oyuna sonradan girdi</p>${m.dg.length ? `<h4 style="margin-top:22px">Değişiklikler</h4><ul class="dg">${m.dg.map(d => `<li><span>${d[1]}. set, ${d[0]}′</span>${adi(d[2])} <svg class="ik" viewBox="0 0 24 24" role="img" aria-label="yerine"><path d="M4 12h16M14 6l6 6-6 6"/></svg> <b>${adi(d[3])}</b></li>`).join('')}</ul>` : ''}</div></div></details>`;
+};
+const n = maclar.find(m => m.durum === 'siradaki'), sonra = maclar.filter(m => m.durum === 'gelecek');
+const buyuk = (m, bizMi) => `<div class="t"><span>${bizMi ? '<img class="biz" src="img/doga-ata.webp" alt="">' : `<img src="${e(m.logo)}" alt="">`}</span>${bizMi ? BIZ : e(m.rakip)}</div>`;
+$('p-fikstur').innerHTML = (n ? `<div class="sirada">${buyuk(n, n.evSahibi)}<div class="o">Sıradaki maç<b>${e(n.saat)}</b>${e(n.gun)} ${n.haftaGunu}<small>${e(n.yer)}</small>${YAYIN}</div>${buyuk(n, !n.evSahibi)}</div>` : '')
+  + (sonra.length ? `<h3>Yaklaşan maçlar</h3>${sonra.map(satir).join('')}` : '') + `<h3>Sonuçlar</h3>${[...biten].reverse().map(satir).join('')}`;
+
+/* --- Puan durumu --- */
+$('p-puan-durumu').innerHTML = `<table class="pt"><thead><tr><th><span title="Sıra">#</span></th><th class="ad">Takım</th><th title="Oynanan">O</th><th title="Galibiyet">G</th><th title="Mağlubiyet">M</th><th>Set</th><th class="gz">Averaj</th><th>Puan</th></tr></thead><tbody>${C.puanDurumu.map((t, i) => `<tr class="${t.biz ? 'biz' : ''}${i + 1 === C.ceyrekFinal ? ' son8' : ''}"><td>${i + 1}</td><td class="ad"><div><img src="${e(t.logo)}" alt=""><span>${e(t.ad)}</span></div></td><td>${t.o}</td><td>${t.g}</td><td>${t.m}</td><td style="white-space:nowrap">${t.a}-${t.v}</td><td class="gz">${t.a > t.v ? '+' : ''}${t.a - t.v}</td><td class="p" ${t.biz ? 'style="color:#fff"' : ''}>${t.p}</td></tr>`).join('')}</tbody></table>
+<p class="anah"><i></i>İlk ${C.ceyrekFinal} takım çeyrek finale kalır.</p><p class="kay2" style="margin-top:6px">O: oynanan, G: galibiyet, M: mağlubiyet. 3-0 ve 3-1 galibiyet 3 puan, 3-2 galibiyet 2 puan, 2-3 mağlubiyet 1 puan.</p>`;
+
+/* --- İstatistikler: toplamlar ortak.js içinde maç verilerinden hesaplanır --- */
+const liste = Object.values(top), S = C.sezon, tum = f => liste.reduce((t, o) => t + o[f], 0), setSay = i => biten.reduce((t, m) => t + (i ? m.onlar : m.biz), 0);
+const lider = (f, ad) => { const l = [...liste].sort((a, b) => b[f] - a[f]), b = l[0]; return `<li><div class="u"><h4>${ad}</h4><b>${b[f]}</b>${kisi[b.no].foto ? `<img src="${e(kisi[b.no].foto)}" alt="">` : ''}</div><div class="n">${adi(b.no)}</div><ol>${l.slice(1, 4).map(o => `<li><span>${adi(o.no)}</span><span>${o[f]}</span></li>`).join('')}</ol></li>`; };
+const SUT = [['kadro', 'Maç kadrosu'], ['set', 'Set'], ['sure', 'Süre'], ['sayi', 'Sayı'], ['ace', 'Ace'], ['blok', 'Blok'], ['enIyi', 'Bir maçta en çok sayı']];
+$('p-istatistikler').innerHTML = `<ul class="rk4"><li><b>${S.galibiyet}-${S.maglubiyet}</b>galibiyet - mağlubiyet</li><li><b>${setSay(0)}-${setSay(1)}</b>kazanılan - kaybedilen set</li><li><b>${tum('sayi')}</b>oyuncularımızın attığı sayı</li><li><b>${tum('ace')}</b>ace</li><li><b>${tum('blok')}</b>blok</li></ul>
+<h3>Sezonun liderleri</h3><ul class="lid">${lider('sayi', 'En çok sayı')}${lider('ace', 'En çok ace')}${lider('blok', 'En çok blok')}</ul>
+<h3>Oyuncu istatistikleri</h3><div class="kaydir" tabindex="0"><table class="it"><thead><tr><th class="ad">Oyuncu</th>${SUT.map(([f, a]) => `<th data-f="${f}"><button>${a}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="kay2" style="margin-top:14px">Başlıklara tıklayarak sıralayabilirsin. Set ve süre, oyuncunun sahada kaldığı setlerden hesaplanır. Liberoların set ve süre istatistikleri, veri sağlayıcı tarafından sağlanmadığından çizgiyle belirtilmiştir.</p>`;
+const sirala = f => {
+  document.querySelectorAll('.it th[data-f]').forEach(h => h.dataset.f === f ? h.setAttribute('aria-sort', 'descending') : h.removeAttribute('aria-sort'));
+  document.querySelector('.it tbody').innerHTML = [...liste].sort((a, b) => b[f] - a[f] || b.sayi - a.sayi || b.kadro - a.kadro || a.no - b.no).map(o => `<tr><td class="ad"><div><b>${o.no}</b><span>${adi(o.no)}</span></div></td>${SUT.map(([k]) => `<td class="${k === f ? 'sc' : ''}">${goster(o, k)}</td>`).join('')}</tr>`).join('');
+};
+document.querySelectorAll('.it th[data-f]').forEach(h => h.firstChild.onclick = () => sirala(h.dataset.f)); sirala('sayi');
+
+/* --- Sekmeler: adresteki #ad hangi bölümün açılacağını belirler --- */
+const SEK = ['fikstur', 'puan-durumu', 'istatistikler'];
+const ac = () => {
+  const h = location.hash.slice(1), s = SEK.includes(h) ? h : SEK[0];
+  SEK.forEach(x => $('p-' + x).hidden = x !== s);
+  document.querySelectorAll('#mm .sekmeler a').forEach(a => a.hash === '#' + s ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+};
+ac(); addEventListener('hashchange', () => { ac(); if (SEK.includes(location.hash.slice(1))) scrollTo(0, 0); });
+}
+</script>
+<!--/betik-->
+</body>
+</html>
