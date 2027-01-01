@@ -20,7 +20,7 @@ const HABERLER = [
     metin: ['Avrasya AVL Volley’in 7. haftasında oynanan Jetlag VT - Kuvâ-yi Milliye Doğa Ata müsabakasında sergilenen hakem yönetimi ve sporcularımıza yönelik tutum hakkında hazırladığımız şikâyet başvurusu ile taleplerimiz, yazılı olarak Avrasya Voleybol Ligi yönetimine iletilmiştir.',
       'Konunun takipçisi olacağımızı camiamızın ve lig paydaşlarının bilgisine saygıyla sunarız.',
       'Kuvâ-yi Milliye VT'],
-    foto: 'img/haber/aciklama.webp', kredi: '', link: IG + 'DhnO8QKywld/' },
+    foto: 'img/haber/aciklama-doga-ata.webp', kredi: '', link: IG + 'DhnO8QKywld/' },
   { id: 'bti-akademi-maci-oncesi', tarih: '28 Aralık 2026', kategori: ['da'], mac: 'BTİ Akademi', baslik: 'Rakibimiz BTİ Akademi',
     ozet: '10 Ocak Pazar günü saat 18.30’da, ligin namağlup takımı BTİ Akademi ile karşılaşıyoruz.',
     metin: ['Kuvâ-yi Milliye Doğa Ata, Avrasya Volley 1. Lig Güz 2026 sezonundaki sekizinci maçına 10 Ocak Pazar günü çıkıyor. Rakibimiz BTİ Akademi, maç saat 18.30’da Bostancı Rumeli Üniversitesi Spor Salonu’nda başlayacak.',
@@ -145,5 +145,5 @@ const HABERLER = [
       'Diğer yandan, geçtiğimiz sezon Avrasya Premier Ligi’ndeki ilk yılında play-off aşamasına kalma başarısı gösteren Kuvâ-yi Milliye Doğa Ata Takımımız ise ilk günden bu yana oluşturduğu aile ortamını ve takım ruhunu koruyarak yoluna devam edecektir. Bu kapsamda, daha amatör bir yapılanmayla ve sınırlı sayıda oyuncu transferiyle Avrasya Volley 1. Lig’de mücadele etme kararı alınmıştır.',
       'Sportif yapılanmamızdaki bu değişime rağmen her geçen sezon daha da güçlendirdiğimiz kurumsal kimliğimizi ve idari yapımızı aynı kararlılıkla geliştirmeye, bulunduğumuz ligde şampiyonluk hedefiyle sahaya çıkmaya devam edeceğiz.',
       'Saygılarımızla.'],
-    foto: 'img/a-takim.webp', kredi: '', link: IG + 'DfwVjKVRlXk/' }
+    foto: 'img/haber/aciklama-kulup.webp', kredi: '', link: IG + 'DfwVjKVRlXk/' }
 ];
