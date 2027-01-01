@@ -6,11 +6,16 @@ $('ust').innerHTML = `<div class="w">
   <a class="logo" href="${'ana' in $('ust').dataset ? '#ana' : 'index.html'}" aria-label="Kuvâ-yi Milliye VT ana sayfa"><img src="img/arma.webp" alt="Kuvâ-yi Milliye VT arması" width="77" height="104"></a>
   <nav id="nav" aria-label="Ana menü"><ul id="menu"></ul></nav>
   <div class="sag">
+    <button class="tm2" id="tema"></button>
     <a class="btn mag" href="https://qurella.com/kvm" target="_blank" rel="noopener">Resmi mağaza</a>
     <button class="ham" id="ham" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg class="ik" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </div>`;
 document.body.insertAdjacentHTML('beforeend', '<div id="uyari" role="status"></div>');
+
+/* --- Koyu görünüm düğmesi --- */
+const temaCiz = () => { $('tema').setAttribute('aria-label', TEMA.koyu ? 'Açık görünüme geç' : 'Koyu görünüme geç'); $('tema').title = $('tema').getAttribute('aria-label'); $('tema').innerHTML = `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${TEMA.koyu ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/>' : '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>'}</svg>`; };
+temaCiz(); addEventListener('tema', temaCiz); $('tema').onclick = () => TEMA.degis();
 
 /* --- Menü --- */
 const bag = a => typeof a === 'object' ? `<a href="${e(a.link)}"${a.link.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${e(a.ad)}</a>` : `<button data-yakinda="${e(a)}">${e(a)}</button>`;

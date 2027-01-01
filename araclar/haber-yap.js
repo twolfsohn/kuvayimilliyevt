@@ -2,10 +2,16 @@
    node araclar/haber-yap.js   (docs ile araclar klasörleri yan yana durmalı) */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const K = path.join(__dirname, '..', 'docs') + '/', U = 'https://kuvayimilliyevt.org/', oku = f => fs.readFileSync(K + f, 'utf8');
-const { HABERLER, HABER } = vm.runInNewContext(['icerik.js', 'haberler.js', 'ortak.js', 'haber.js'].map(oku).join('\n') + ';({ HABERLER, HABER })');
+const { HABERLER, HABER, ICERIK } = vm.runInNewContext(['icerik.js', 'haberler.js', 'ortak.js', 'haber.js'].map(oku).join('\n') + ';({ HABERLER, HABER, ICERIK })');
 const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const iso = t => { const [g, a, y] = t.split(' '); return `${y}-${String(AY.indexOf(a) + 1).padStart(2, '0')}-${g.padStart(2, '0')}`; };
+/* veri.json: Kulüp Yönetim Sistemi kadroyu, maçları ve istatistikleri buradan okur. k, maçın değişmeyen adıdır: sezon, rakip ve o rakiple kaçıncı maç olduğu */
+{
+  const ad = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i' })[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), say = {}, C = ICERIK;
+  const maclar = C.maclar.map(m => { const t = `${ad(C.sezon.ad)}-${ad(m.rakip)}`; return { k: `${t}-${say[t] = (say[t] || 0) + 1}`, gun: iso(m.tarih.split(', ')[0]), saat: m.tarih.split(', ')[1], ...m }; });
+  fs.writeFileSync(K + 'veri.json', JSON.stringify({ sezon: C.sezon, salon: C.salon, veriTarihi: C.veriTarihi, maclar, puanDurumu: C.puanDurumu, oyuncular: C.oyuncular, ekip: C.dogaAtaEkip, yonetim: C.yonetim }));
+}
 const stil = oku('haberler.html').match(/<style>[\s\S]*?<\/style>/)[0].split('\n').filter(x => !/^(\.hl|\.syf|@media.*\.hl)/.test(x)).join('\n');
 fs.rmSync(K + 'haber', { recursive: true, force: true }); fs.mkdirSync(K + 'haber');
 for (const h of HABERLER) {
@@ -33,6 +39,7 @@ ${varMi ? `<meta property="og:image" content="${U}${foto}">\n<meta property="og:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="96x96" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon-telefon.png">
+<script src="tema.js"></script>
 <link rel="stylesheet" href="ortak.css">
 </head>
 <body>

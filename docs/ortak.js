@@ -45,5 +45,25 @@ const dereceIkon = d => d === 1 ? KUPA : MADALYA(d);
 
 const YAYIN = `<a class="yyn" href="${e(C.yayin)}" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Canlı yayın - Avrasya Voleybol Ligi YouTube</a>`;
 
-return { YAYIN, dereceIkon, forma, oyuncu, formaArka, BIZ, kisi, adi, maclar, biten, top, goster };
+/* --- Sıradaki maç: geri sayım ve takım karşılaştırması --- */
+const zaman = m => { const [g, ay] = m.gun.split(' '), y = m.tarih.split(', ')[0].split(' ')[2]; return Date.parse(`${y}-${String(AYLAR.indexOf(ay) + 1).padStart(2, '0')}-${g.padStart(2, '0')}T${m.saat}:00+03:00`); };
+const gsIc = k => { const d = +k.dataset.t - Date.now(); if (d <= 0) return `<span class="bt">${d > -3 * 36e5 ? 'Maç başladı' : 'Maç sonucu bekleniyor'}</span>`; const s = Math.floor(d / 1000); return [[Math.floor(s / 86400), 'gün'], [Math.floor(s / 3600) % 24, 'saat'], [Math.floor(s / 60) % 60, 'dakika'], ...('sn' in k.dataset ? [[s % 60, 'saniye']] : [])].map(([n, a]) => `<span><b>${n}</b>${a}</span>`).join(''); };
+const geriSayim = (m, sn) => `<div class="gs" role="timer" aria-label="Maça kalan süre" data-t="${zaman(m)}"${sn ? ' data-sn' : ''}></div>`;
+const gsCiz = () => document.hidden || document.querySelectorAll('.gs').forEach(k => { const y = gsIc(k); if (k.dataset.y !== y) { k.dataset.y = y; k.innerHTML = y; } });
+if (typeof document === 'object') { setInterval(gsCiz, 1000); addEventListener('load', gsCiz); document.addEventListener('visibilitychange', gsCiz); } /* haber-yap.js bu dosyayı tarayıcısız da çalıştırır */
+/* rakip: icerik.js içinde maçın karsi bilgisi. Setler puan durumundan, bizim sayılarımız maçlardan hesaplanır */
+const vir = n => n.toFixed(1).replace('.', ',');
+const karsilastir = m => {
+  const b = C.puanDurumu.find(x => x.biz), r = C.puanDurumu.find(x => x.ad === m.rakip), k = m.karsi, T = f => Object.values(top).reduce((t, o) => t + o[f], 0) / biten.length;
+  if (!r || !r.o || !biten.length) return '';
+  const s = [...(k ? [['Oyuncuların attığı sayı', T('sayi'), k.sayi / k.mac], ['Ace', T('ace'), k.ace / k.mac], ['Blok', T('blok'), k.blok / k.mac]] : []), ['Aldığı set', b.a / b.o, r.a / r.o], ['Verdiği set', b.v / b.o, r.v / r.o, 1]];
+  const ort = k ? k.maclar.split('|').map(x => { const i = x.lastIndexOf(' '), o = biten.find(y => y.rakip === x.slice(0, i)); return o && [o.rakip, `${o.biz}-${o.onlar}`, x.slice(i + 1)]; }).filter(Boolean) : [];
+  const ev = m.evSahibi, cift = (x, y) => ev ? [x, y] : [y, x], ad = cift(BIZ, e(m.rakip)), rk = cift('bz', 'on');
+/* her alanda en çok sayı, ace ve blok yapan oyuncular. Eşitlikte hepsi yazar */
+  const lid = f => { const u = Math.max(...Object.values(top).map(o => o[f])); return u ? [Object.values(top).filter(o => o[f] === u).map(o => adi(o.no)).join(', '), u] : ['–', 0]; };
+  const oy = k?.lider ? [['sayi', 'En çok sayı'], ['ace', 'En çok ace'], ['blok', 'En çok blok']].map(([f, a]) => [a, lid(f), [e(k.lider[f][0]), k.lider[f][1]]]) : [];
+  return `<button class="kt2" data-kapat aria-label="Kapat"><svg class="ik" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="krs"><h2 id="krb">Takım karşılaştırması</h2><div class="kb">${ad.map((a, i) => `<span><i class="${rk[i]}"></i>${a}</span>`).join('')}</div><h3>Maç başına ortalamalar</h3><ul>${s.map(([a, x, y, az]) => { const u = Math.max(x, y, .01), d = cift(x, y), iyi = i => vir(x) === vir(y) || (az ? d[i] < d[1 - i] : d[i] > d[1 - i]), c = i => `<span class="c"><i class="${rk[i]}" style="width:${d[i] / u * 100}%"></i></span>`, n = i => `<b class="${iyi(i) ? 'i' : ''}">${vir(d[i])}</b>`; return `<li>${n(0)}${c(0)}<span>${a}</span>${c(1)}${n(1)}</li>`; }).join('')}</ul>${oy.length ? `<h3>Öne çıkan oyuncular</h3><ul class="oc">${oy.map(([a, x, y]) => { const d = cift(x, y), n = i => `<b class="${d[i][1] >= d[1 - i][1] ? 'i' : ''}">${d[i][1]}</b>`; return `<li>${n(0)}<span>${d[0][0]}</span><em>${a}</em><span>${d[1][0]}</span>${n(1)}</li>`; }).join('')}</ul><p>Sezon toplamı. ${e(m.rakip)} ${k.mac}, Kuvâ-yi Milliye Doğa Ata ${biten.length} maç oynadı.</p>` : ''}${ort.length ? `<h3>Ortak rakiplere karşı</h3><table><tr><th class="ad">Rakip</th>${ad.map(a => `<th>${a}</th>`).join('')}</tr>${ort.map(([a, x, y]) => `<tr><td class="ad">${e(a)}</td>${cift(x, y).map(z => `<td><b>${z}</b></td>`).join('')}</tr>`).join('')}</table>` : ''}</div>`;
+};
+
+return { geriSayim, karsilastir, YAYIN, dereceIkon, forma, oyuncu, formaArka, BIZ, kisi, adi, maclar, biten, top, goster };
 })();
